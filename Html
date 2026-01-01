@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matangazo ya Chakula na Vinywaji Baridi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .menu-category {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f1;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #f8f9fa;
+            padding-left: 10px;
+            border-radius: 5px;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 1.1rem;
+            background: #e8f5e8;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .special-offers {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .special-offers h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .offer-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .contact-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-item {
+            background: #3498db;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .new-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .new-item::before {
+            content: "NEW!";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>🍽️ Matangazo ya Chakula na Vinywaji Baridi 🥤</h1>
+            <p>Chakula Bora, Bei Nafuu, Huduma Haraka!</p>
+        </div>
+
+        <!-- Special Offers Section -->
+        <div class="special-offers">
+            <h2>🎉 Ofaa Maalum Leo! 🎉</h2>
+            <div class="offer-item">
+                <strong>Pilau + Kachumbari + Soda</strong> - TZS 7,000 tu! (Badala ya 9,000)
+            </div>
+            <div class="offer-item">
+                <strong>Ugali + Samaki + Maji</strong> - TZS 8,000 tu! (Badala ya 10,500)
+            </div>
+            <div class="offer-item">
+                <strong>Chapati ×2 + Maharagwe + Chai</strong> - TZS 4,000 tu! (Badala ya 5,500)
+            </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid">
+            <!-- Chakula cha Mchana -->
+            <div class="menu-category">
+                <h2 class="category-title">🍛 Chakula cha Mchana</h2>
+                <div class="menu-item">
+                    <span class="item-name">Wali + Maharagwe + Nyama</span>
+                    <span class="item-price">TZS 6,000</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Ugali + Samaki + Mboga</span>
+                    <span class="item-price">TZS 8,500</span>
+                </div>
+                <div class="menu-item highlight">
+                    <span class="item-name">Pilau + Kachumbari + Nyama</span>
+                    <span class="item-price">TZS 7,500</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Chapati ×2 + Maharagwe</span>
+                    <span class="item-price">TZS 3,500</span>
+                </div>
+                <div class="menu-item new-item">
+                    <span class="item-name">Mchemsho + Wali + Kachumbari</span>
+                    <span class="item-price">TZS 9,000</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Makande + Nyama + Mboga</span>
+                    <span class="item-price">TZS 6,500</span>
+                </div>
+            </div>
+
+            <!-- Vinywaji Baridi -->
+            <div class="menu-category">
+                <h2 class="category-title">🧊 Vinywaji Baridi</h2>
+                <div class="menu-item">
+                    <span class="item-name">Soda (Coca-Cola, Fanta, Sprite)</span>
+                    <span class="item-price">TZS 1,000</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Maji Baridi (500ml)</span>
+                    <span class="item-price">TZS 500</span>
+                </div>
+                <div class="menu-item highlight">
+                    <span class="item-name">Fresh Juice (Nanasi, Papai, Chenza)</span>
+                    <span class="item-price">TZS 2,000</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Smoothie (Mixed Fruits)</span>
+                    <span class="item-price">TZS 2,500</span>
+                </div>
+                <div class="menu-item new-item">
+                    <span class="item-name">Madafu Fresh</span>
+                    <span class="item-price">TZS 1,500</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Ice Cream (Vanilla, Chocolate, Strawberry)</span>
+                    <span class="item-price">TZS 2,000</span>
+                </div>
+            </div>
+
+            <!-- Snacks na Vinywaji Moto -->
+            <div class="menu-category">
+                <h2 class="category-title">🥐 Snacks & Vinywaji Moto</h2>
+                <div class="menu-item">
+                    <span class="item-name">Samosa ×2</span>
+                    <span class="item-price">TZS 1,000</span>
+                </div>
+                <div class="menu-item">
+                   
